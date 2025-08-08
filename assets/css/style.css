@@ -1,0 +1,251 @@
+/* CSS Tambahan untuk Section-Section */
+.hero-section {
+    background-image: url('../images/6305685.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    text-align: center;
+}
+
+.section-padding {
+    padding: 80px 0; /* Padding untuk setiap section */
+}
+
+.bg-pattern-green {
+    background-color: #4CAF50; /* Warna hijau seperti contoh */
+    background-repeat: repeat;
+}
+
+.text-green-main {
+    color: #4CAF50; /* Warna hijau utama */
+}
+
+.reservation-form-container {
+    background-image: url('../images/reservation_bg.jpg'); /* Gambar latar untuk form reservasi */
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+}
+
+
+/* Filter grayscale tetap diperlukan untuk gambar di order.php dan dashboard pelanggan */
+.grayscale-filter { filter: grayscale(100%); }
+
+/* --- NEW CLEAN MENU CARD STYLES --- */
+.menu-card-clean {
+    border: 1px solid #e0e0e0;
+    border-radius: 0.75rem; /* rounded-xl dari Tailwind */
+    overflow: hidden; /* Penting untuk rounded corners dan gambar */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* shadow-md dari Tailwind */
+    background-color: white; /* bg-white dari Tailwind */
+    transition: all 0.3s ease-in-out; /* transition-all duration-300 ease-in-out dari Tailwind */
+    cursor: default;
+
+    /* Flexbox untuk Konsistensi Tinggi */
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Memastikan kartu mengisi tinggi `slick-slide` */
+    min-height: 400px; /* Tinggi minimum untuk kartu, sesuaikan jika perlu */
+    /* Batasi lebar maksimum kartu, agar tidak terlalu besar di desktop */
+    max-width: 300px; /* Sesuaikan nilai ini, 300px atau 320px mungkin cocok */
+    margin: 0 auto; /* Pusatkan kartu di dalam area slide */
+}
+
+/* Efek hover untuk kartu keseluruhan */
+.menu-card-clean:hover {
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15); /* hover:shadow-lg dari Tailwind */
+    transform: translateY(-5px) scale(1.02); /* hover:scale-[1.02] dari Tailwind */
+}
+
+.menu-card-image-clean {
+    width: 100%;
+    height: 180px; /* Tinggi tetap untuk gambar, sesuaikan jika perlu */
+    overflow: hidden; /* Memastikan gambar tidak keluar dari area */
+    padding: 10;
+}
+
+.menu-card-image-clean img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar menutupi area tanpa terdistorsi */
+    transition: transform 0.3s ease-in-out; /* transition-transform duration-300 ease-in-out dari Tailwind */
+}
+
+/* Efek zoom saat hover pada gambar di dalam kartu */
+.menu-card-clean:hover .menu-card-image-clean img {
+    transform: scale(1.08); /* group-hover:scale-105 dari Tailwind (sedikit diubah ke 1.08 untuk lebih terlihat) */
+}
+
+.menu-card-clean .p-4 {
+    flex-grow: 1; /* Konten teks mengambil sisa ruang */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Mendorong harga ke bawah */
+    padding: 1rem; /* p-4 dari Tailwind */
+    text-align: left; /* text-left dari Tailwind */
+}
+
+.menu-card-clean .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3; /* Corrected typo: 'clam' to 'clamp' */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Tambahkan tinggi minimum untuk deskripsi agar konsisten */
+    min-height: 3.8em; /* Sesuaikan berdasarkan line-height teks Anda (misal 1.25em * 3 baris = 3.75em) */
+    margin-bottom: 0.75rem; /* mb-3 dari Tailwind */
+}
+
+.menu-card-clean h3 {
+    margin-bottom: 0.5rem; /* mb-2 dari Tailwind */
+}
+
+/* Slick Carousel Custom Styles */
+.menu-slider .slick-slide {
+    /* Padding horizontal di dalam slide untuk membuat spasi antar kartu */
+    padding: 0 10px; /* Sesuaikan sesuai keinginan Anda */
+    box-sizing: border-box; /* Penting agar padding tidak menambah lebar slide */
+}
+
+/* Agar slider tidak terlalu lebar di mobile dan centering */
+.menu-slider {
+    max-width: 90%; /* Batasi lebar slider di mobile agar tidak terlalu memenuhi layar */
+    margin: 0 auto; /* Pusatkan slider */
+}
+
+/* Slick also adds its own arrow styles, you might want to customize them */
+.slick-prev,
+.slick-next {
+    font-size: 0;
+    line-height: 0;
+    position: absolute;
+    top: 50%;
+    display: block;
+    width: 30px; /* Ukuran tombol panah lebih besar */
+    height: 30px;
+    padding: 0;
+    -webkit-transform: translate(0, -50%);
+    -ms-transform: translate(0, -50%);
+    transform: translate(0, -50%);
+    cursor: pointer;
+    color: transparent;
+    border: none;
+    outline: none;
+    background: transparent;
+    z-index: 10;
+}
+
+/* Posisi Panah */
+.slick-prev {
+    left: -40px;
+}
+.slick-next {
+    right: -40px;
+}
+
+/* Styling Icon Panah */
+.slick-prev:before,
+.slick-next:before {
+    font-family: 'slick';
+    font-size: 40px;
+    line-height: 1;
+    opacity: .85;
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Styling untuk hover panah */
+.slick-prev:hover:before,
+.slick-next:hover:before {
+    opacity: 1;
+    color: #f7931e;
+}
+
+
+/* Customizing dots */
+.slick-dots {
+    bottom: -40px;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: block;
+    width: 100%;
+}
+.slick-dots li {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin: 0 5px;
+    padding: 0;
+    cursor: pointer;
+}
+.slick-dots li button {
+    font-size: 0;
+    line-height: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    color: transparent;
+    border: 0;
+    outline: none;
+    background: transparent;
+}
+.slick-dots li button:before {
+    font-family: 'slick';
+    font-size: 10px;
+    line-height: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    content: '•';
+    text-align: center;
+    opacity: .25;
+    color: black;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.slick-dots li.slick-active button:before {
+    opacity: .75;
+    color: #f7931e;
+}
+
+/* Media Queries untuk Slick Arrows agar tidak keluar dari viewport di layar kecil */
+@media (max-width: 768px) {
+    .slick-prev {
+        left: 0px;
+    }
+    .slick-next {
+        right: 0px;
+    }
+    .slick-prev:before,
+    .slick-next:before {
+        font-size: 25px;
+    }
+
+    /* Override Slick default positioning for single slide on mobile */
+    .menu-slider.slick-initialized.slick-slider .slick-slide {
+        display: flex; /* Memastikan flex untuk centering */
+        justify-content: center; /* Pusatkan kartu */
+    }
+
+    /* Memastikan card tidak terlalu lebar di mobile */
+    .menu-card-clean {
+        max-width: 280px; /* Sesuaikan lebar maksimum kartu di mobile, agar tidak terlalu besar */
+        min-height: 380px; /* Sesuaikan tinggi minimum di mobile jika perlu */
+    }
+    .menu-card-image-clean {
+        height: 160px; /* Sesuaikan tinggi gambar di mobile jika perlu */
+    }
+}
